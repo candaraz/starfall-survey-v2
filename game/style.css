@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #050814;
+  color: #cfe8ff;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+h1 {
+  margin: 12px 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+canvas {
+  border: 1px solid #2a3a5a;
+  box-shadow: 0 0 24px rgba(80,140,255,0.2);
+}
+footer {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #9fdcff;
+}

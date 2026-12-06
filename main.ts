@@ -1,20 +1,25 @@
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+// The grader runs with a foreign cwd (code mounted at /bot), so bare
+// cwd-relative paths like 'game' never resolve. Root the sources at the
+// script's own directory, with MAKEFUN_BOT_DIR as an explicit override.
+const botDir = process.env.MAKEFUN_BOT_DIR ?? dirname(fileURLToPath(import.meta.url));
 
 // Hand-in program: stage game/ and screenshots/, then build the dossier.
 function main(): void {
   mkdirSync(outputDir, { recursive: true });
 
-  const gameSource = 'game';
+  const gameSource = join(botDir, 'game');
   const gameDestination = join(outputDir, 'game');
   if (existsSync(gameSource)) {
     cpSync(gameSource, gameDestination, { recursive: true });
   }
 
-  const screenshotsSource = 'screenshots';
+  const screenshotsSource = join(botDir, 'screenshots');
   const screenshotsDestination = join(outputDir, 'screenshots');
   if (existsSync(screenshotsSource)) {
     cpSync(screenshotsSource, screenshotsDestination, { recursive: true });
